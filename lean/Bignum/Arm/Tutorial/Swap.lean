@@ -23,14 +23,12 @@ def swap : Program := ⸨prog|
   eor x0, x0, x1
 ⸩
 
-theorem swap_spec [layout : WellFormedLayout swap] (d : MachineData) :
-    Eventually (step1 swap.toExecutable)
-      (fun s' =>
-        s'.pc = swap.toExecutable.addrOf swap.length ∧
-        s'.data.regs.getRegOrZr .X0 = d.regs.getRegOrZr .X1 ∧
-        s'.data.regs.getRegOrZr .X1 = d.regs.getRegOrZr .X0 ∧
-        MayChange [.X0, .X1] d s'.data)
-        ⟨d, layout.start⟩ := by
+theorem swap_spec [WellFormedLayout swap] :
+    FragmentSpec swap (fun _ => True) fun d d' =>
+      d'.regs.getRegOrZr .X0 = d.regs.getRegOrZr .X1 ∧
+      d'.regs.getRegOrZr .X1 = d.regs.getRegOrZr .X0 ∧
+      MayChange [.X0, .X1] d d' := by
+  intro d _
   kprologue swap with d
   sym => kstep; tactic =>
   refine .done _ ⟨rfl, ?_, ?_, _, _, rfl⟩ <;> grind

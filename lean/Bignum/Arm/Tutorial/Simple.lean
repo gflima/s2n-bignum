@@ -22,13 +22,11 @@ def simple : Program := ⸨prog|
   sub x2, x2, x1
 ⸩
 
-theorem simple_spec [layout : WellFormedLayout simple] (d : MachineData) :
-    Eventually (step1 simple.toExecutable)
-      (fun s' =>
-        s'.pc = simple.toExecutable.addrOf simple.length ∧
-        s'.data.regs.getRegOrZr .X2 = d.regs.getRegOrZr .X0 ∧
-        MayChange [.X2] d s'.data)
-        ⟨d, layout.start⟩ := by
+theorem simple_spec [WellFormedLayout simple] :
+    FragmentSpec simple (fun _ => True) fun d d' =>
+      d'.regs.getRegOrZr .X2 = d.regs.getRegOrZr .X0 ∧
+      MayChange [.X2] d d' := by
+  intro d _
   kprologue simple with d
   sym => kstep; tactic =>
   refine .done _ ⟨rfl, ?_, ?_⟩; grind; exact ⟨_, rfl⟩
