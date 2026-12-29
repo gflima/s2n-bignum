@@ -5,22 +5,23 @@ Authors: Guilherme Lima
 -/
 module
 
-import Kraken
 import Kraken.AArch64.OmniSemantics
 import Kraken.AArch64.Parser
-
+import Kraken.Tactics
 import Bignum.Basic
 
 namespace Bignum.Arm.Tutorial
 
-open Kraken (Layout WellFormedLayout)
+open Kraken (WellFormedLayout)
 open Kraken.AArch64
-open Kraken.AArch64.Parser
 
-def simple : Program := ⸨prog|
-  add x2, x1, x0
-  sub x2, x2, x1
-⸩
+/-
+```
+add x2, x1, x0
+sub x2, x2, x1
+```
+-/
+def simple : Program := include_aarch64 "../arm/tutorial/simple.S"
 
 theorem simple_spec [WellFormedLayout simple] :
     FragmentSpec simple (fun _ => True) fun d d' =>

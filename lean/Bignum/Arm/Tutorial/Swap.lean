@@ -5,23 +5,24 @@ Authors: Guilherme Lima
 -/
 module
 
-import Kraken
 import Kraken.AArch64.OmniSemantics
 import Kraken.AArch64.Parser
-
+import Kraken.Tactics
 import Bignum.Basic
 
 namespace Bignum.Arm.Tutorial
 
-open Kraken (Layout WellFormedLayout)
+open Kraken (WellFormedLayout)
 open Kraken.AArch64
-open Kraken.AArch64.Parser
 
-def swap : Program := ⸨prog|
-  eor x0, x0, x1
-  eor x1, x0, x1
-  eor x0, x0, x1
-⸩
+/-
+```
+eor x0, x0, x1
+eor x1, x0, x1
+eor x0, x0, x1
+```
+-/
+def swap : Program := include_aarch64 "../arm/tutorial/swap.S"
 
 theorem swap_spec [WellFormedLayout swap] :
     FragmentSpec swap (fun _ => True) fun d d' =>
