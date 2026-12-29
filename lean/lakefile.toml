@@ -9,4 +9,11 @@ rev = "main"
 
 [[lean_lib]]
 name = "Bignum"
+# Rebuild when the assembly files loaded by `include_aarch64` change.
+needs = ["asm"]
 
+[[input_dir]]
+name = "asm"
+path = "../arm/tutorial"
+text = true
+filter.extension = ["S"]

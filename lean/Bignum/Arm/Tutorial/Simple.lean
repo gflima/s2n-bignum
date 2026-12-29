@@ -5,17 +5,15 @@ Authors: Guilherme Lima
 -/
 module
 
-import Kraken.AArch64.OmniSemantics
-import Kraken.AArch64.Parser
-import Kraken.Tactics
 import Bignum.Basic
-
-namespace Bignum.Arm.Tutorial
 
 open Kraken (WellFormedLayout)
 open Kraken.AArch64
 
+namespace Bignum.Arm.Tutorial
+
 /-
+Stores `x0` in `x2`, computing it as `(x1 + x0) - x1`:
 ```
 add x2, x1, x0
 sub x2, x2, x1

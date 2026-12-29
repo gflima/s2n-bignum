@@ -7,3 +7,4 @@ module
 
 public import Bignum.Arm
 public import Bignum.Basic
+public import Bignum.Lemmas

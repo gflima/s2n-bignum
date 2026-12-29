@@ -7,11 +7,21 @@ for the machine semantics and symbolic execution.
 ## Scope
 
 Initially, the port covers the ARM tutorial examples in
-[`arm/tutorial`](../arm/tutorial).  For each example, the assembly
-program and its HOL Light correctness proof are restated as a Kraken
-program and an equivalent Lean theorem under `Bignum/Arm/Tutorial`.
-HOL Light notions used by the specifications, such as `MAYCHANGE`, get
-Lean counterparts in `Bignum/Basic.lean`.
+[`arm/tutorial`](../arm/tutorial).  For each example, a file under
+`Bignum/Arm/Tutorial` loads the same assembly file (`<name>.S`) as a
+Kraken program and restates its HOL Light correctness proof as an
+equivalent Lean theorem.
+
+| HOL Light (`arm/tutorial`) | Lean (`Bignum/Arm/Tutorial`) | Status  |
+|----------------------------|------------------------------|---------|
+| `simple.ml`                | `Simple.lean`                | done    |
+| `swap.ml`                  | `Swap.lean`                  | done    |
+| `sequence.ml`              | `Sequence.lean`              | done    |
+| `branch.ml`                | `Branch.lean`                | partial |
+| others                     |                              | to do   |
+
+`branch.ml`'s `BRANCH_NEXT_EVENT` is not ported, since Kraken does not
+model microarchitectural events (see `QUESTIONS.md`).
 
 ## Building
 

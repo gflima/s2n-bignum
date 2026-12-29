@@ -5,17 +5,15 @@ Authors: Guilherme Lima
 -/
 module
 
-import Kraken.AArch64.OmniSemantics
-import Kraken.AArch64.Parser
-import Kraken.Tactics
 import Bignum.Basic
-
-namespace Bignum.Arm.Tutorial
 
 open Kraken (WellFormedLayout)
 open Kraken.AArch64
 
+namespace Bignum.Arm.Tutorial
+
 /-
+Swaps `x0` and `x1` using three exclusive ors:
 ```
 eor x0, x0, x1
 eor x1, x0, x1
