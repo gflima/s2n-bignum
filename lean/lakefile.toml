@@ -1,0 +1,12 @@
+name = "bignum"
+version = "0.1.0"
+defaultTargets = ["Bignum"]
+
+[[require]]
+name = "Kraken"
+git = "https://github.com/AeneasVerif/kraken"
+rev = "main"
+
+[[lean_lib]]
+name = "Bignum"
+
