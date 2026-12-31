@@ -31,6 +31,14 @@ theorem carry_iff (a b : BitVec 64) :
     (((a - b).toNat : Int) = a.toNat - b.toNat) ↔ b ≤ a := by
   rw [BitVec.le_def, BitVec.toNat_sub]; omega
 
+/-- The PC after `ret` (or `br`/`blr`) is `ra` when the register it
+jumps through holds `ra`; Kraken converts the register to the PC with
+`Int64.ofInt (….signed)`. -/
+theorem ret_pc {x : UInt64} {ra : Int64} (h : x.toBitVec = ra.toBitVec) :
+    Int64.ofInt (BitVec.extractLsb' 0 64 x.toBitVec).toInt = ra := by
+  apply Int64.toBitVec_inj.mp
+  simp [h]
+
 /-- Writes to distinct registers commute. -/
 theorem setXReg_comm {s : Reg64s} {r r' : XReg} (h : r ≠ r')
     (v v' : BitVec 64) :

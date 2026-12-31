@@ -100,11 +100,10 @@ theorem loop_spec [WellFormedLayout loop] (ra : Int64) :
         Bool.not_false, beq_iff_eq] at hc
       have hk : k = 1 := by bv_omega
       sym => kstep; tactic =>
-      refine .done _ (.break ⟨?_, ?_, loopFrame_upd hfr _ _ _⟩)
-      · apply Int64.toBitVec_inj.mp
-        simp +zetaDelta [hx30, hlr]
-      · simp +zetaDelta only [BitVec.extractLsb'_eq_self,
-          BitVec.ofInt_int64ToInt, Int64.toBitVec_ofNat]
-        bv_omega
+      refine .done _
+        (.break ⟨ret_pc (hx30 ▸ hlr), ?_, loopFrame_upd hfr _ _ _⟩)
+      simp +zetaDelta only [BitVec.extractLsb'_eq_self,
+        BitVec.ofInt_int64ToInt, Int64.toBitVec_ofNat]
+      bv_omega
 
 end Bignum.Arm.Tutorial

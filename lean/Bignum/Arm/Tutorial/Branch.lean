@@ -51,25 +51,21 @@ theorem branch_spec [WellFormedLayout branch] (ra : Int64) :
     simp only [Bool.and_eq_true, beq_iff_eq, beq_eq_false_iff_ne,
       Bool.not_eq_eq_eq_not, Bool.not_true, carry_iff] at hc
     sym => kstep; tactic =>
-    refine .done _ ⟨?_, ?_, _, ⟨_, rfl⟩, _, rfl⟩
-    · apply Int64.toBitVec_inj.mp
-      simp +zetaDelta [hlr]
-    · simp +zetaDelta only [BitVec.extractLsb'_eq_self, Int64.toInt_zero,
-        Int.toNat_zero, BitVec.shiftLeft_zero, BitVec.zero_or,
-        BitVec.max_def]
-      split <;> bv_omega
+    refine .done _ ⟨ret_pc hlr, ?_, _, ⟨_, rfl⟩, _, rfl⟩
+    simp +zetaDelta only [BitVec.extractLsb'_eq_self, Int64.toInt_zero,
+      Int.toNat_zero, BitVec.shiftLeft_zero, BitVec.zero_or,
+      BitVec.max_def]
+    split <;> bv_omega
   · -- Branch not taken: `X1 ≤ X2`.
     simp only [beq_iff_eq, Bool.not_eq_eq_eq_not, Bool.not_false,
       Bool.and_eq_false_imp, carry_iff, Decidable.imp_iff_not_or,
       BitVec.zero_eq] at hc
     sym => kstep; tactic =>
-    refine .done _ ⟨?_, ?_, _, ⟨_, rfl⟩, _, rfl⟩
-    · apply Int64.toBitVec_inj.mp
-      simp +zetaDelta [hlr]
-    · simp +zetaDelta only [BitVec.extractLsb'_eq_self, Int64.toInt_zero,
-        Int.toNat_zero, BitVec.shiftLeft_zero, BitVec.zero_or,
-        BitVec.max_def]
-      split <;> bv_omega
+    refine .done _ ⟨ret_pc hlr, ?_, _, ⟨_, rfl⟩, _, rfl⟩
+    simp +zetaDelta only [BitVec.extractLsb'_eq_self, Int64.toInt_zero,
+      Int.toNat_zero, BitVec.shiftLeft_zero, BitVec.zero_or,
+      BitVec.max_def]
+    split <;> bv_omega
 
 /-
 `branch.ml` also proves `BRANCH_NEXT_EVENT`: running `b.eq .+4` appends
