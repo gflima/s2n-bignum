@@ -6,22 +6,24 @@ Authors: Guilherme Lima
 module
 
 import Bignum.Basic
+import Bignum.Lemmas
 
 open Kraken (WellFormedLayout)
 open Kraken.AArch64
 
 namespace Bignum.Arm.Tutorial
 
-/-
-Computes `x1 := (x1 + x0) * 2`, also clobbering `x2` and `x3`:
-```
-add x1, x1, x0
-add x2, x2, x0
-mov x3, #2
-mul x1, x1, x3
-```
+/--
+Computes `x1 := (x1 + x0) * 2`, also clobbering `x2` and `x3`.
 -/
 def sequence : Program := include_aarch64 "../arm/tutorial/sequence.S"
+
+example : sequence = ⸨prog|
+  add x1, x1, x0
+  add x2, x2, x0
+  mov x3, #2
+  mul x1, x1, x3
+⸩ := rfl
 
 /-! As in HOL Light, the proof splits `sequence` into two chunks, proves
 a spec for each, and composes them. -/
@@ -66,8 +68,7 @@ theorem sequence_spec [layout : WellFormedLayout sequence] :
       MayChange [.X1, .X2, .X3] d d' :=
   FragmentSpec.append (p₁ := sequence₁) (p₂ := sequence₂)
     (layout := sequence_eq ▸ layout) sequence₁_spec sequence₂_spec
-    (hpost := by
-      rintro d₀ d₁ d₂ - ⟨h₁, v₁, v₂, rfl⟩ ⟨h₂, w₁, w₃, rfl⟩
-      exact ⟨by grind, w₁, v₂, w₃, rfl⟩)
+    (hpost := fun _ _ _ _ ⟨h₁, f₁⟩ ⟨h₂, f₂⟩ =>
+      ⟨by grind, (f₁.mono (by simp)).comp (by simp) f₂⟩)
 
 end Bignum.Arm.Tutorial

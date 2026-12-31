@@ -6,6 +6,7 @@ Authors: Guilherme Lima
 module
 
 public import Bignum.Arm.Tutorial.Branch
+public import Bignum.Arm.Tutorial.Loop
 public import Bignum.Arm.Tutorial.Sequence
 public import Bignum.Arm.Tutorial.Simple
 public import Bignum.Arm.Tutorial.Swap

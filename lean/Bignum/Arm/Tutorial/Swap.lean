@@ -12,15 +12,16 @@ open Kraken.AArch64
 
 namespace Bignum.Arm.Tutorial
 
-/-
-Swaps `x0` and `x1` using three exclusive ors:
-```
-eor x0, x0, x1
-eor x1, x0, x1
-eor x0, x0, x1
-```
+/--
+Swaps `x0` and `x1` using three exclusive or's.
 -/
 def swap : Program := include_aarch64 "../arm/tutorial/swap.S"
+
+example : swap = ⸨prog|
+  eor x0, x0, x1
+  eor x1, x0, x1
+  eor x0, x0, x1
+⸩ := rfl
 
 theorem swap_spec [WellFormedLayout swap] :
     FragmentSpec swap (fun _ => True) fun d d' =>

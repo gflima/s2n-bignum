@@ -7,26 +7,39 @@ The choice is not AArch64-specific: `MachineState` is defined once in
 `Executable.startAddr : Int64`.  The Kraken sources give no rationale;
 `Layout.start` even carries the comment `NOTE: Why is 'start' a 'Int64'?`.
 
-Likely reason: all address arithmetic in Kraken is done in `Int64`.
+Likely reason: all *code* address arithmetic in Kraken is done in
+`Int64`.
 
 - Labels resolve to `Int64` (`Labels.label? : Label → Option Int64`).
 - Constant expressions (`ConstExpr.interp!`) evaluate to `Int64`.
 - Branch targets are `p.lower + imm`, with `imm : Int64` a signed
-  PC-relative offset (`ConstExpr.evalBranchTarget`); instruction address
-  ranges are `Std.Rco Int64`.
+  PC-relative offset (`ConstExpr.evalBranchTarget`).
+- Instruction address ranges are `Std.Rco Int64`, including the one
+  checked before a fetch (`Effects.require_exec_access`).
+
+*Data* addresses, by contrast, are unsigned:
+
+- Memory is `DataMem := Mem 64`, a map from `BitVec 64` to bytes
+  (`Kraken/Mem.lean`), and `MachineData.load`/`store` take
+  `addr : BitVec 64`.
+- Read and write access checks (`require_read_access`,
+  `require_write_access`) use `Std.Rco AddressBound`, where
+  `AddressBound := Fin (UInt64.size + 1)` (`Kraken/Effects.lean`), so a
+  range can end exactly at 2^64.
 
 Since displacements are signed on both architectures, a signed PC makes
 `pc + offset` conversion-free.  Bitwise nothing changes: `Int64` and
 `UInt64` share the same two's-complement representation and wrapping
 addition.
 
-Cost: registers and memory addresses are `UInt64` / `BitVec 64`, so any
-transfer between a register and the PC (`br`/`ret`, `adr`, the link
-register in `bl`) needs a conversion, and specs state PC equations in
-`Int64` (e.g. `s'.pc = ….addrOf n`).  For example, `branch_spec` in
-`Bignum/Arm/Tutorial/Branch.lean` states its precondition as
-`d.regs.X30.toBitVec = ra.toBitVec`, and its proof converts the `ret`
-target back with `Int64.toBitVec_inj`.
+Cost: registers and data addresses are `UInt64` / `BitVec 64`, so any
+transfer between a register and the PC needs a conversion: `br`, `blr`
+and `ret` use `Int64.ofInt (….signed)`, and `bl`/`blr` write the link
+register with `BitVec.ofInt 64 (Int64.toInt p.upper)`.  Specs also
+state PC equations in `Int64` (e.g. `s'.pc = ….addrOf n`).  For
+example, `branch_spec` in `Bignum/Arm/Tutorial/Branch.lean` states its
+precondition as `d.regs.X30.toBitVec = ra.toBitVec`, and its proof
+converts the `ret` target back with `Int64.toBitVec_inj`.
 
 ## Is the first comment in `sequence_mc` (`arm/tutorial/sequence.ml`) wrong?
 

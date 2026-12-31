@@ -12,13 +12,25 @@ Initially, the port covers the ARM tutorial examples in
 Kraken program and restates its HOL Light correctness proof as an
 equivalent Lean theorem.
 
-| HOL Light (`arm/tutorial`) | Lean (`Bignum/Arm/Tutorial`) | Status  |
-|----------------------------|------------------------------|---------|
-| `simple.ml`                | `Simple.lean`                | done    |
-| `swap.ml`                  | `Swap.lean`                  | done    |
-| `sequence.ml`              | `Sequence.lean`              | done    |
-| `branch.ml`                | `Branch.lean`                | partial |
-| others                     |                              | to do   |
+| HOL Light (`arm/tutorial`) | Lean (`Bignum/Arm/Tutorial`)     | Status  |
+|----------------------------|----------------------------------|---------|
+| [`simple.ml`][simple]      | [`Simple.lean`][Simple.lean]     | done    |
+| [`swap.ml`][swap]          | [`Swap.lean`][Swap.lean]         | done    |
+| [`sequence.ml`][sequence]  | [`Sequence.lean`][Sequence.lean] | done    |
+| [`branch.ml`][branch]      | [`Branch.lean`][Branch.lean]     | partial |
+| [`loop.ml`][loop]          | [`Loop.lean`][Loop.lean]         | done    |
+| others                     |                                  | to do   |
+
+[simple]: ../arm/tutorial/simple.ml
+[swap]: ../arm/tutorial/swap.ml
+[sequence]: ../arm/tutorial/sequence.ml
+[branch]: ../arm/tutorial/branch.ml
+[loop]: ../arm/tutorial/loop.ml
+[Simple.lean]: Bignum/Arm/Tutorial/Simple.lean
+[Swap.lean]: Bignum/Arm/Tutorial/Swap.lean
+[Sequence.lean]: Bignum/Arm/Tutorial/Sequence.lean
+[Branch.lean]: Bignum/Arm/Tutorial/Branch.lean
+[Loop.lean]: Bignum/Arm/Tutorial/Loop.lean
 
 `branch.ml`'s `BRANCH_NEXT_EVENT` is not ported, since Kraken does not
 model microarchitectural events (see `QUESTIONS.md`).

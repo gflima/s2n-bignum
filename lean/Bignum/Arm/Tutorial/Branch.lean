@@ -13,9 +13,12 @@ open Kraken.AArch64
 
 namespace Bignum.Arm.Tutorial
 
-/-
-Copies `max x1 x2` (unsigned) to `x0` and returns to the caller:
-```
+/--
+Copies `max x1 x2` (unsigned) to `x0` and returns to the caller.
+-/
+def branch : Program := include_aarch64 "../arm/tutorial/branch.S"
+
+example : branch = ⸨prog|
   cmp x1, x2
   b.hi BB2
   mov x0, x2
@@ -23,9 +26,7 @@ Copies `max x1 x2` (unsigned) to `x0` and returns to the caller:
 BB2:
   mov x0, x1
   ret
-```
--/
-def branch : Program := include_aarch64 "../arm/tutorial/branch.S"
+⸩ := rfl
 
 -- `branch` exits through `ret`, not by falling off its end, so we use
 -- `CallSpec` instead of `FragmentSpec`: the final PC is the return
